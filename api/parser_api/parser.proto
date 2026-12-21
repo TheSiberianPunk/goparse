@@ -1,0 +1,25 @@
+syntax = "proto3";
+package parser;
+option go_package = "github.com/TheSiberianPunk/goparse/api/parser_api;parser_api";
+
+import "google/api/annotations.proto";
+
+service ParserService {
+  rpc ParseBook(ParseBookRequest) returns (ParseBookResponse) {
+    option (google.api.http) = { post: "/v1/parse" body: "*" };
+  }
+  rpc GetTask(GetTaskRequest) returns (Task) {
+    option (google.api.http) = { get: "/v1/tasks/{task_id}" };
+  }
+}
+
+message ParseBookRequest { string url = 1; }
+message ParseBookResponse { string task_id = 1; string status = 2; }
+
+message GetTaskRequest { string task_id = 1; }
+message Task {
+  string task_id = 1;
+  string url = 2;
+  string status = 3;
+  string book_id = 4;
+}

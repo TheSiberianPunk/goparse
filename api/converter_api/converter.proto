@@ -1,0 +1,23 @@
+syntax = "proto3";
+package converter;
+
+import "google/api/annotations.proto";
+
+option go_package = "github.com/TheSiberianPunk/goparse/api/converter_api;converter_api";
+
+service ConverterService {
+  rpc GetBook(GetBookRequest) returns (Book) {
+    option (google.api.http) = {get: "/v1/books/{book_id}"};
+  }
+}
+
+message GetBookRequest {
+  string book_id = 1;
+}
+message Book {
+  string book_id = 1;
+  string task_id = 2;
+  string url = 3;
+  string title = 4;
+  string epub_path = 5;
+}

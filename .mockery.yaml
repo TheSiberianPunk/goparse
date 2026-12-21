@@ -1,0 +1,10 @@
+with-expecter: true
+packages:
+  github.com/TheSiberianPunk/goparse/internal/parser:
+    interfaces:
+      Storage:
+      Producer:
+  github.com/TheSiberianPunk/goparse/internal/converter:
+    interfaces:
+      Storage:
+      Cache:
