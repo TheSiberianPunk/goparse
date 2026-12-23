@@ -8,6 +8,7 @@ import (
 	"github.com/segmentio/kafka-go"
 )
 
+// публикации кафки
 type Producer struct {
 	writer *kafka.Writer
 }

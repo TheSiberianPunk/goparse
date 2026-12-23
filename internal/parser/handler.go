@@ -6,6 +6,7 @@ import (
 	parser_api "github.com/TheSiberianPunk/goparse/api/parser_api"
 )
 
+// логика та же что в converter/handler.go
 type Handler struct {
 	parser_api.UnimplementedParserServiceServer
 	service *Service

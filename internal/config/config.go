@@ -5,6 +5,7 @@ import (
 	"os"
 )
 
+// здесь конфиги для бутстрапа
 type Config struct {
 	PostgresDSN  string
 	KafkaBrokers string

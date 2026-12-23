@@ -12,6 +12,7 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 )
 
+// здесь все для запуска grpc и сваги
 var GatewayJSON = runtime.WithMarshalerOption(runtime.MIMEWildcard, &runtime.JSONPb{
 	MarshalOptions: protojson.MarshalOptions{UseProtoNames: true, EmitUnpopulated: true},
 })
@@ -27,7 +28,7 @@ func runGRPCServer(addr string, server *grpc.Server) {
 	if err != nil {
 		log.Fatal(err)
 	}
-	log.Print("gRPC ", addr)
+	log.Print("grpc: ", addr)
 	if err := server.Serve(lis); err != nil && err != grpc.ErrServerStopped {
 		log.Fatal(err)
 	}
@@ -37,7 +38,9 @@ func runGatewayServer(ctx context.Context, addr string, gateway http.Handler, se
 	swaggerPath := "api/swagger/" + serviceName + "_api/" + serviceName + ".swagger.json"
 	server := &http.Server{Addr: addr}
 	server.Handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		// свага живет на другом порту, иначе не сможем читать ответ из джс
 		w.Header().Set("Access-Control-Allow-Origin", "*")
+		// разрешенные методы и заголовки для браузера
 		if r.Method == http.MethodOptions {
 			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
 			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
@@ -55,7 +58,7 @@ func runGatewayServer(ctx context.Context, addr string, gateway http.Handler, se
 		server.Close()
 	}()
 
-	log.Print("HTTP ", addr)
+	log.Print("http: ", addr)
 	if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		log.Fatal(err)
 	}

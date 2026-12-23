@@ -13,6 +13,7 @@ import (
 )
 
 func main() {
+	//запуск контекста, подписываемся на отмены (сигкилы, докеровские сигналы и все такое), деферим чтобы не текла память
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer cancel()
 
@@ -21,6 +22,7 @@ func main() {
 		log.Fatal(err)
 	}
 
+	//бутстрапим все остальное - кэш, бд, микросервис, итд итп
 	storage := bootstrap.InitConverterStorage(ctx, cfg)
 	defer storage.Close()
 	cache := bootstrap.InitConverterCache(cfg)

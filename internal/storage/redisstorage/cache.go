@@ -9,6 +9,7 @@ import (
 	"github.com/redis/go-redis/v9"
 )
 
+// логика та же что для постгреса, но разбивать было лень
 type Cache struct {
 	client *redis.Client
 }

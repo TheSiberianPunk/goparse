@@ -1,3 +1,4 @@
+-- инит бд при первом запуске контейнера
 CREATE TABLE IF NOT EXISTS tasks (
     task_id VARCHAR(64) PRIMARY KEY,
     url     TEXT NOT NULL,

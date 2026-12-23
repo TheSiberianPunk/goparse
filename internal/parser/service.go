@@ -32,16 +32,18 @@ func (s *Service) ParseBook(ctx context.Context, url string) (*models.Task, erro
 		URL:    url,
 		Status: "pending",
 	}
-
+	// пишем задачу в постгрю
 	if err := s.storage.CreateTask(ctx, task); err != nil {
 		return nil, err
 	}
+	// потом публикуем в кафке
 	if err := s.producer.PublishTask(ctx, task.TaskID, task.URL); err != nil {
 		return nil, err
 	}
 	return task, nil
 }
 
+// обертка для чтения задачи по id, засылаем это в методы для чтения из бд
 func (s *Service) GetTask(ctx context.Context, id string) (*models.Task, error) {
 	return s.storage.GetTask(ctx, id)
 }

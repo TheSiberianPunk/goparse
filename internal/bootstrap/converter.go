@@ -18,6 +18,7 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 )
 
+// иниты постгри, редиски, сервиса, апи
 func InitConverterStorage(ctx context.Context, cfg config.Config) *converterstorage.Storage {
 	pool, err := pgxpool.New(ctx, cfg.PostgresDSN)
 	if err != nil {
@@ -33,7 +34,9 @@ func InitConverterCache(cfg config.Config) *redisstorage.Cache {
 
 func InitConverterConsumer(cfg config.Config) *kafka.Reader {
 	return kafka.NewReader(kafka.ReaderConfig{
-		Brokers: []string{cfg.KafkaBrokers}, Topic: "parse.tasks", GroupID: "converter",
+		Brokers: []string{cfg.KafkaBrokers},
+		Topic:   "parse.tasks",
+		GroupID: "converter",
 	})
 }
 
@@ -45,7 +48,7 @@ func InitConverterAPI(ctx context.Context, cfg config.Config, svc *converter.Ser
 	server := grpc.NewServer()
 	converter_api.RegisterConverterServiceServer(server, converter.NewHandler(svc))
 
-	mux := runtime.NewServeMux(GatewayJSON)
+	mux := runtime.NewServeMux(GatewayJSON) // см сервер
 	opts := []grpc.DialOption{grpc.WithTransportCredentials(insecure.NewCredentials())}
 	if err := converter_api.RegisterConverterServiceHandlerFromEndpoint(ctx, mux, cfg.GRPCAddr, opts); err != nil {
 		log.Fatal(err)

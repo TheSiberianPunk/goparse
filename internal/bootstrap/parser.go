@@ -17,6 +17,7 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 )
 
+// суть та же что у конвертера
 func InitParserStorage(ctx context.Context, cfg config.Config) *parserstorage.Storage {
 	pool, err := pgxpool.New(ctx, cfg.PostgresDSN)
 	if err != nil {
